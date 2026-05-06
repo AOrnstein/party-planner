@@ -44,11 +44,43 @@ async function getEvent(id) {
 
 // === Components ===
 
-function EventListItem(event) {}
+/**
+ * @param {Event} event
+ * @returns
+ */
+function EventListItem(event) {
+  const $li = document.createElement("li");
+  $li.innerHTML = `<a href="#selected">${event.name}</a>`;
+  $li.addEventListener("click", () => getEvent(event.id));
+  return $li;
+}
 
-function EventList(events) {}
+function EventList(events) {
+  const $ul = document.createElement("ul");
+  $ul.classList.add("parties");
+  const $events = events.map(EventListItem);
+  $ul.replaceChildren(...$events);
+  return $ul;
+}
 
-function EventDetails(event) {}
+function EventDetails(event) {
+  if (!selectedEvent) {
+    const $p = document.createElement("p");
+    $p.textContent = "Please select a party for details.";
+    return $p;
+  }
+
+  const $section = document.createElement("section");
+  $section.classList.add("party");
+  const formattedDate = new Date(event.date).toLocaleDateString("en-CA");
+  $section.innerHTML = `
+    <h3>${event.name} #${event.id}</h3>
+    <p><time datetime="${event.date}">${formattedDate}</time></p>
+    <p>${event.location}</p>
+    <p>${event.description}</p>
+  `;
+  return $section;
+}
 
 // === Render ===
 
