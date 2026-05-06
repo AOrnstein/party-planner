@@ -19,10 +19,28 @@ let events = [];
 let selectedEvent;
 
 /** Updates state with all events from the API */
-async function getEvents() {}
+async function getEvents() {
+  try {
+    const response = await fetch(API_EVENTS);
+    const result = await response.json();
+    events = result.data;
+    render();
+  } catch (error) {
+    console.error(error);
+  }
+}
 
 /** Updates state with a single event from the API */
-async function getEvent(id) {}
+async function getEvent(id) {
+  try {
+    const response = await fetch(API_EVENTS + "/" + id);
+    const result = await response.json();
+    selectedEvent = result.data;
+    render();
+  } catch (error) {
+    console.error(error);
+  }
+}
 
 // === Components ===
 
