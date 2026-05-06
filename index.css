@@ -39,6 +39,10 @@ section {
   background: #eee;
 }
 
+.parties .selected {
+  font-style: italic;
+}
+
 .party {
   display: grid;
   gap: 1ch;

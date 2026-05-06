@@ -51,7 +51,12 @@ async function getEvent(id) {
 function EventListItem(event) {
   const $li = document.createElement("li");
   $li.innerHTML = `<a href="#selected">${event.name}</a>`;
+  // getEvent on click
   $li.addEventListener("click", () => getEvent(event.id));
+  // add class if matches selected
+  if (selectedEvent && selectedEvent.id === event.id) {
+    $li.classList.add("selected");
+  }
   return $li;
 }
 
