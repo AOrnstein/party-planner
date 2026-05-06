@@ -52,7 +52,24 @@ function EventDetails(event) {}
 
 // === Render ===
 
-function render() {}
+function render() {
+  const $app = document.querySelector("#app");
+  $app.innerHTML = `
+    <h1>Party Planner</h1>
+    <main>
+      <section>
+        <h2>Upcoming Parties</h2>
+        <EventList></EventList>
+      </section>
+      <section id="selected">
+        <h2>Party Details</h2>
+        <EventDetails></EventDetails>
+      </section>
+    </main>
+  `;
+  $app.querySelector("EventList").replaceWith(EventList(events));
+  $app.querySelector("EventDetails").replaceWith(EventDetails(selectedEvent));
+}
 
 // init
 getEvents();
